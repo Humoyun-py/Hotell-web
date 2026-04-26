@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Hotel Booking System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-shell">
+            <div class="nav-brand">
+                <span class="brand-kicker">Boutique Stay</span>
+                <h1>Azure Nest Hotel</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="profile.html">My Bookings</a></li>
+                <li id="nav-auth"><a href="login.html">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="profile-section">
+        <div class="container profile-grid-shell">
+            <div class="profile-card panel-card">
+                <span class="section-chip">Account</span>
+                <h2>User Profile</h2>
+                <div class="profile-info">
+                    <div class="info-row">
+                        <label>Email</label>
+                        <p id="user-email"></p>
+                    </div>
+                    <div class="info-row">
+                        <label>Username</label>
+                        <p id="user-username"></p>
+                    </div>
+                    <div class="info-row">
+                        <label>Name</label>
+                        <p id="user-name"></p>
+                    </div>
+                    <div class="info-row">
+                        <label>Phone</label>
+                        <p id="user-phone"></p>
+                    </div>
+                    <div class="info-row">
+                        <label>Member Since</label>
+                        <p id="user-joined"></p>
+                    </div>
+                </div>
+                <button id="logout-btn" class="btn btn-danger btn-wide">Logout</button>
+            </div>
+
+            <div class="bookings-history panel-card">
+                <div class="section-heading inline-heading">
+                    <div>
+                        <span class="section-chip">Reservation center</span>
+                        <h2>My Bookings</h2>
+                    </div>
+                </div>
+
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="confirmed">Confirmed</button>
+                    <button class="filter-btn" data-filter="cancelled">Cancelled</button>
+                </div>
+
+                <div id="bookings-container" class="bookings-grid"></div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', initProfilePage);
+
+        async function initProfilePage() {
+            if (!checkAuth()) {
+                setAuthNotice('Profilni ko\'rish uchun login qiling.', 'error');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            await loadUserProfile();
+            await loadUserBookings();
+
+            document.querySelectorAll('.filter-btn').forEach((btn) => {
+                btn.addEventListener('click', filterBookings);
+            });
+
+            document.getElementById('logout-btn').addEventListener('click', handleLogout);
+        }
+
+        async function loadUserProfile() {
+            try {
+                const response = await api.get('/profile/');
+                const user = response.data;
+
+                document.getElementById('user-email').textContent = user.email;
+                document.getElementById('user-username').textContent = user.username;
+                document.getElementById('user-name').textContent = `${user.first_name} ${user.last_name}`.trim();
+                document.getElementById('user-phone').textContent = user.phone || 'Not provided';
+                document.getElementById('user-joined').textContent = formatDate(user.date_joined);
+            } catch (error) {
+                console.error('Error loading profile:', error);
+                showNotification('Profilni yuklashda xatolik bo\'ldi.', 'error');
+            }
+        }
+
+        async function loadUserBookings() {
+            try {
+                const response = await api.get('/bookings/my_bookings/');
+                displayBookings(response.data || []);
+            } catch (error) {
+                console.error('Error loading bookings:', error);
+                showNotification('Bronlarni yuklashda xatolik bo\'ldi.', 'error');
+            }
+        }
+
+        function displayBookings(bookings) {
+            const container = document.getElementById('bookings-container');
+
+            if (!bookings.length) {
+                container.innerHTML = '<p class="empty-state">Sizda hali booking yo\'q.</p>';
+                return;
+            }
+
+            container.innerHTML = bookings.map((booking) => `
+                <article class="booking-card" data-status="${booking.status}">
+                    <div class="booking-header">
+                        <div>
+                            <p class="eyebrow">Room ${booking.room_details.room_number}</p>
+                            <h3>${booking.room_details.room_type.toUpperCase()} room</h3>
+                        </div>
+                        <span class="badge badge-${booking.status}">${booking.status.toUpperCase()}</span>
+                    </div>
+                    <div class="booking-body details-grid compact-grid">
+                        <p><strong>Check-in</strong><span>${formatDate(booking.check_in)}</span></p>
+                        <p><strong>Check-out</strong><span>${formatDate(booking.check_out)}</span></p>
+                        <p><strong>Guests</strong><span>${booking.number_of_guests}</span></p>
+                        <p><strong>Total</strong><span>${formatCurrency(booking.total_price)}</span></p>
+                    </div>
+                    <div class="booking-actions">
+                        ${booking.status === 'pending' ? `<button class="btn btn-danger btn-small" onclick="cancelBooking(${booking.id})">Cancel</button>` : ''}
+                        <button class="btn btn-secondary btn-small" onclick="viewBookingDetails(${booking.id})">Details</button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function filterBookings(e) {
+            const filter = e.target.dataset.filter;
+
+            document.querySelectorAll('.filter-btn').forEach((btn) => {
+                btn.classList.remove('active');
+            });
+            e.target.classList.add('active');
+
+            document.querySelectorAll('.booking-card').forEach((booking) => {
+                booking.style.display = filter === 'all' || booking.dataset.status === filter ? 'block' : 'none';
+            });
+        }
+
+        async function cancelBooking(bookingId) {
+            if (!confirm('Bu bookingni bekor qilmoqchimisiz?')) {
+                return;
+            }
+
+            try {
+                await api.post(`/bookings/${bookingId}/cancel/`);
+                showNotification('Booking bekor qilindi.', 'success');
+                await loadBookedRoomIds();
+                await loadUserBookings();
+            } catch (error) {
+                console.error('Error cancelling booking:', error);
+                showNotification('Bookingni bekor qilib bo\'lmadi.', 'error');
+            }
+        }
+
+        function viewBookingDetails(bookingId) {
+            showNotification(`Booking #${bookingId} profile kartada ko\'rsatildi.`, 'success', 1800);
+        }
+    </script>
+</body>
+</html>

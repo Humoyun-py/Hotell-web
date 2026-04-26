@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation - Hotel Booking System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-shell">
+            <div class="nav-brand">
+                <span class="brand-kicker">Boutique Stay</span>
+                <h1>Azure Nest Hotel</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="profile.html">My Bookings</a></li>
+                <li id="nav-auth"><a href="login.html">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="booking-confirmation-section">
+        <div class="container">
+            <div class="confirmation-card panel-card">
+                <div id="success-message" style="display: none;">
+                    <span class="section-chip">Reservation saved</span>
+                    <h2>Booking Successful</h2>
+                    <div class="booking-details details-grid">
+                        <p><strong>Booking ID</strong><span id="booking-id"></span></p>
+                        <p><strong>Room</strong><span id="booking-room"></span></p>
+                        <p><strong>Room Type</strong><span id="booking-room-type"></span></p>
+                        <p><strong>Check-in</strong><span id="booking-checkin"></span></p>
+                        <p><strong>Check-out</strong><span id="booking-checkout"></span></p>
+                        <p><strong>Guests</strong><span id="booking-guests"></span></p>
+                        <p><strong>Total Price</strong><span id="booking-total">$0</span></p>
+                        <p><strong>Status</strong><span id="booking-status" class="badge badge-pending">Pending</span></p>
+                    </div>
+                    <div class="confirmation-actions">
+                        <a href="profile.html" class="btn btn-primary">View My Bookings</a>
+                        <a href="rooms.html" class="btn btn-secondary">Continue Browsing</a>
+                    </div>
+                </div>
+                <div id="error-message" style="display: none;">
+                    <h2>Booking not found</h2>
+                    <p id="error-text"></p>
+                    <a href="rooms.html" class="btn btn-secondary">Back to Rooms</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const booking = sessionStorage.getItem('lastBooking');
+
+            if (!booking) {
+                document.getElementById('error-message').style.display = 'block';
+                document.getElementById('error-text').textContent = 'No recent booking data was found. Please try again.';
+                return;
+            }
+
+            const bookingData = JSON.parse(booking);
+            document.getElementById('success-message').style.display = 'block';
+            document.getElementById('booking-id').textContent = bookingData.id;
+            document.getElementById('booking-room').textContent = `Room ${bookingData.room_details.room_number}`;
+            document.getElementById('booking-room-type').textContent = bookingData.room_details.room_type.toUpperCase();
+            document.getElementById('booking-checkin').textContent = formatDate(bookingData.check_in);
+            document.getElementById('booking-checkout').textContent = formatDate(bookingData.check_out);
+            document.getElementById('booking-guests').textContent = bookingData.number_of_guests;
+            document.getElementById('booking-total').textContent = formatCurrency(bookingData.total_price);
+
+            const statusElement = document.getElementById('booking-status');
+            statusElement.textContent = bookingData.status.toUpperCase();
+            statusElement.className = `badge badge-${bookingData.status}`;
+
+            sessionStorage.removeItem('lastBooking');
+        });
+    </script>
+</body>
+</html>

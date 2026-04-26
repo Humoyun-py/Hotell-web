@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Booking System - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-shell">
+            <div class="nav-brand">
+                <span class="brand-kicker">Boutique Stay</span>
+                <h1>Azure Nest Hotel</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="profile.html">My Bookings</a></li>
+                <li id="nav-auth"><a href="login.html">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <span class="section-chip">Premium city escape</span>
+                <h2>Beautiful rooms, quick booking, and a smoother stay from the first click.</h2>
+                <p>Choose a room, reserve it in seconds, and manage every booking from one polished dashboard.</p>
+                <div class="hero-actions">
+                    <a href="rooms.html" class="btn btn-primary">Browse Rooms</a>
+                    <a href="register.html" class="btn btn-secondary btn-ghost-light">Create Account</a>
+                </div>
+                <div class="hero-stats">
+                    <div>
+                        <strong>24/7</strong>
+                        <span>guest support</span>
+                    </div>
+                    <div>
+                        <strong>4 room types</strong>
+                        <span>for every budget</span>
+                    </div>
+                    <div>
+                        <strong>Instant</strong>
+                        <span>booking tracking</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-panel">
+                <div class="hero-card glow-card">
+                    <p class="eyebrow">Tonight's mood</p>
+                    <h3>Soft lights, calm rooms, clean booking flow.</h3>
+                    <p>From deluxe suites to compact single rooms, every space is organized for comfort and easy planning.</p>
+                </div>
+                <div class="hero-floating-card">
+                    <span>Fast check-in ready</span>
+                    <strong>Booking + profile + admin control</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <div class="section-heading">
+                <span class="section-chip">Why guests choose us</span>
+                <h2>Every detail tuned for a cleaner booking experience</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Secure Auth</h3>
+                    <p>Register and login flow now leads users into the site cleanly without dead ends.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Booked Room Labels</h3>
+                    <p>Your booked rooms are highlighted directly on room cards, so they stand out instantly.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Booking Tracking</h3>
+                    <p>Profile page shows active and old bookings in a single, easy-to-scan area.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Admin Visibility</h3>
+                    <p>All reservations can be reviewed from the Django admin panel with better filters.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="popular-rooms">
+        <div class="container">
+            <div class="section-heading inline-heading">
+                <div>
+                    <span class="section-chip">Best picks</span>
+                    <h2>Popular Rooms</h2>
+                </div>
+                <a href="rooms.html" class="text-link">See all rooms</a>
+            </div>
+            <div id="popular-rooms-container" class="rooms-grid"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-shell">
+            <div>
+                <h3>Azure Nest Hotel</h3>
+                <p>Elegant rooms, simple reservations, and dependable support.</p>
+            </div>
+            <div class="footer-links">
+                <a href="rooms.html">Rooms</a>
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms - Hotel Booking System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-shell">
+            <div class="nav-brand">
+                <span class="brand-kicker">Boutique Stay</span>
+                <h1>Azure Nest Hotel</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="profile.html">My Bookings</a></li>
+                <li id="nav-auth"><a href="login.html">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-hero compact-page-hero">
+        <div class="container">
+            <span class="section-chip">Curated selection</span>
+            <h2>Choose the room that fits your trip</h2>
+            <p>Filter by room type and capacity, then open the one you want to reserve.</p>
+        </div>
+    </section>
+
+    <section class="rooms-section">
+        <div class="container">
+            <div class="filter-section filter-panel">
+                <div class="filter-group">
+                    <label for="room-type-filter">Room Type</label>
+                    <select id="room-type-filter">
+                        <option value="">All Types</option>
+                        <option value="single">Single</option>
+                        <option value="double">Double</option>
+                        <option value="suite">Suite</option>
+                        <option value="deluxe">Deluxe</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="capacity-filter">Capacity</label>
+                    <select id="capacity-filter">
+                        <option value="">Any</option>
+                        <option value="1">1 Person</option>
+                        <option value="2">2 Persons</option>
+                        <option value="4">4 Persons</option>
+                        <option value="6">6+ Persons</option>
+                    </select>
+                </div>
+                <button id="filter-btn" class="btn btn-secondary">Apply Filter</button>
+            </div>
+            <p id="rooms-summary" class="rooms-summary"></p>
+            <div id="rooms-container" class="rooms-grid"></div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/rooms.js"></script>
+</body>
+</html>

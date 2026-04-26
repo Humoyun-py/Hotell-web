@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Details - Hotel Booking System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-shell">
+            <div class="nav-brand">
+                <span class="brand-kicker">Boutique Stay</span>
+                <h1>Azure Nest Hotel</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="profile.html">My Bookings</a></li>
+                <li id="nav-auth"><a href="login.html">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="room-details-section">
+        <div class="container">
+            <a href="rooms.html" class="btn btn-secondary btn-back">Back to Rooms</a>
+            <div class="room-details">
+                <div class="room-image-card">
+                    <span id="room-status" class="room-status-badge available">Ready to book</span>
+                    <div class="room-image">
+                        <img id="room-image" src="" alt="Room">
+                    </div>
+                </div>
+                <div class="room-info">
+                    <p class="eyebrow" id="room-type"></p>
+                    <h1 id="room-number"></h1>
+                    <h2 class="price" id="room-price"></h2>
+                    <div class="room-details-content">
+                        <div class="content-block">
+                            <h3>Description</h3>
+                            <p id="room-description"></p>
+                        </div>
+                        <div class="content-block">
+                            <h3>Amenities</h3>
+                            <ul id="room-amenities" class="amenities-list"></ul>
+                        </div>
+                        <div class="content-block">
+                            <h3>Capacity</h3>
+                            <p id="room-capacity"></p>
+                        </div>
+                        <div class="booking-form-container panel-card">
+                            <h3>Book This Room</h3>
+                            <form id="booking-form">
+                                <div class="form-group">
+                                    <label for="check-in">Check-in Date</label>
+                                    <input type="date" id="check-in" name="check_in" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="check-out">Check-out Date</label>
+                                    <input type="date" id="check-out" name="check_out" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="guests">Number of Guests</label>
+                                    <input type="number" id="guests" name="number_of_guests" min="1" value="1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="special-requests">Special Requests</label>
+                                    <textarea id="special-requests" name="special_requests" rows="4" placeholder="Late check-in, quiet room, floor preference..."></textarea>
+                                </div>
+                                <div class="price-calculation">
+                                    <p>Number of nights <strong id="num-nights">0</strong></p>
+                                    <p>Total price <strong id="total-price">$0</strong></p>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-wide">Book Now</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/booking.js"></script>
+</body>
+</html>
